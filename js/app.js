@@ -127,7 +127,6 @@ function createCampaignCardHTML(campaign) {
     const shortId = makeShortId(campaign.campaign_id);
     return `
         <div class="campaign-card" data-category="${campaign.category.toLowerCase()}" data-campaign-id="${campaign.campaign_id}" data-short-id="${shortId}">
-             <img src="${campaign.main_image_url || 'images/placeholder-campaign.jpg'}" alt="${campaign.title}" class="campaign-image">
             <div class="campaign-content">
                 <span class="campaign-category">${campaign.category}</span>
                 <h3 class="campaign-title">${campaign.title}</h3>
