@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free NFT Minter</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Free NFT Minter</h1>
+        <p>Connect your MetaMask wallet and upload an image to mint a new NFT on Sepolia testnet.</p>
+        
+        <div class="form-group">
+            <label for="imageInput" class="file-label">
+                📁 Choose Image File
+            </label>
+            <input type="file" id="imageInput" accept="image/*">
+        </div>
+
+        <div class="wallet-info" id="walletInfo">
+            <div>🔗 Wallet Connected</div>
+            <div class="wallet-address" id="walletAddress"></div>
+        </div>
+
+        <div class="button-group">
+            <button id="connectWalletBtn">🦊 Connect MetaMask</button>
+            <button id="mintButton" disabled>✨ Mint NFT</button>
+            <button onclick="window.testConnection()" style="background: #ff6b6b;">🧪 Test Button</button>
+            <button onclick="window.debugMetaMask()" style="background: #4ecdc4;">🔍 Debug MetaMask</button>
+            <button onclick="window.connectWalletDirect()" style="background: #45b7d1;">🔗 Connect Direct</button>
+        </div>
+
+        <div id="status" class="status-info">Ready to mint your NFT!</div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script>
+        console.log('HTML script loaded');
+        alert('Page loaded! Check console for debug info.');
+        
+        window.testConnection = () => {
+            console.log('Test function called - button click is working');
+            document.getElementById('status').innerText = "🧪 Test function called - button is working!";
+            alert('Test button clicked!');
+        };
+        
+        window.debugMetaMask = () => {
+            console.log('=== MetaMask Debug Info ===');
+            console.log('window.ethereum exists:', typeof window.ethereum !== 'undefined');
+            console.log('window.ethereum:', window.ethereum);
+            console.log('ethers library loaded:', typeof ethers !== 'undefined');
+            console.log('ethers version:', ethers?.version);
+            
+            const status = document.getElementById('status');
+            if (typeof window.ethereum !== 'undefined') {
+                status.innerText = "Debug: MetaMask detected!";
+                status.className = "status-success";
+                alert('MetaMask detected!');
+            } else {
+                status.innerText = "Debug: MetaMask not detected";
+                status.className = "status-error";
+                alert('MetaMask not detected!');
+            }
+        };
+        
+        window.connectWalletDirect = () => {
+            console.log('Direct connection method called');
+            alert('Connect Direct clicked!');
+            if (typeof window.ethereum !== 'undefined') {
+                window.ethereum.request({ method: 'eth_requestAccounts' })
+                    .then(accounts => {
+                        console.log('Connected accounts:', accounts);
+                        document.getElementById('status').innerText = `Connected: ${accounts[0]}`;
+                        document.getElementById('status').className = "status-success";
+                        alert(`Connected: ${accounts[0]}`);
+                    })
+                    .catch(error => {
+                        console.error('Connection error:', error);
+                        document.getElementById('status').innerText = `Error: ${error.message}`;
+                        document.getElementById('status').className = "status-error";
+                        alert(`Error: ${error.message}`);
+                    });
+            } else {
+                document.getElementById('status').innerText = "MetaMask not detected";
+                document.getElementById('status').className = "status-error";
+                alert('MetaMask not detected!');
+            }
+        };
+    </script>
+    <script src="JavaScript.js"></script>
+</body>
+</html>

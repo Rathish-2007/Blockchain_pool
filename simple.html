@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple NFT Minter Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        button { padding: 10px 20px; margin: 10px; font-size: 16px; }
+        .test { background: #ff6b6b; color: white; }
+        .debug { background: #4ecdc4; color: white; }
+        .connect { background: #45b7d1; color: white; }
+        #status { padding: 20px; margin: 20px 0; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Simple Test Page</h1>
+    <p>This is a simplified version to test basic functionality.</p>
+    
+    <div>
+        <button class="test" onclick="testFunction()">🧪 Test Button</button>
+        <button class="debug" onclick="debugFunction()">🔍 Debug MetaMask</button>
+        <button class="connect" onclick="connectFunction()">🔗 Connect Wallet</button>
+    </div>
+    
+    <div id="status">Ready to test...</div>
+    
+    <script>
+        console.log('Simple page loaded');
+        
+        function testFunction() {
+            console.log('Test function called');
+            document.getElementById('status').innerHTML = '✅ Test button clicked successfully!';
+            alert('Test button works!');
+        }
+        
+        function debugFunction() {
+            console.log('Debug function called');
+            const hasEthereum = typeof window.ethereum !== 'undefined';
+            const hasEthers = typeof ethers !== 'undefined';
+            
+            let message = `Debug Info:<br>`;
+            message += `- MetaMask: ${hasEthereum ? '✅ Detected' : '❌ Not found'}<br>`;
+            message += `- Ethers.js: ${hasEthers ? '✅ Loaded' : '❌ Not loaded'}<br>`;
+            message += `- User Agent: ${navigator.userAgent.substring(0, 50)}...`;
+            
+            document.getElementById('status').innerHTML = message;
+            alert(`MetaMask: ${hasEthereum ? 'Detected' : 'Not found'}`);
+        }
+        
+        function connectFunction() {
+            console.log('Connect function called');
+            if (typeof window.ethereum !== 'undefined') {
+                window.ethereum.request({ method: 'eth_requestAccounts' })
+                    .then(accounts => {
+                        document.getElementById('status').innerHTML = `✅ Connected: ${accounts[0]}`;
+                        alert(`Connected: ${accounts[0]}`);
+                    })
+                    .catch(error => {
+                        document.getElementById('status').innerHTML = `❌ Error: ${error.message}`;
+                        alert(`Error: ${error.message}`);
+                    });
+            } else {
+                document.getElementById('status').innerHTML = '❌ MetaMask not detected';
+                alert('MetaMask not detected!');
+            }
+        }
+    </script>
+    
+    <script src="https://cdn.ethers.io/lib/ethers-5.7.2.umd.min.js"></script>
+</body>
+</html>
